@@ -22,6 +22,12 @@ class UniformPlanarArray:
         zz = np.zeros_like(xx)
         return np.column_stack((xx.ravel(), yy.ravel(), zz.ravel()))
     
-test = UniformPlanarArray()
-
+    def _steering_vector(self, theta: float, phi: float) -> np.ndarray:
+        ux = 0
+        uy = 0
+        uz = 0
+        return 0
+    
+if __name__ == "__main__":
+    upa = UniformPlanarArray()
     
