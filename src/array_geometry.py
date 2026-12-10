@@ -22,12 +22,20 @@ class UniformPlanarArray:
         zz = np.zeros_like(xx)
         return np.column_stack((xx.ravel(), yy.ravel(), zz.ravel()))
     
-    def _steering_vector(self, theta: float, phi: float) -> np.ndarray:
-        ux = 0
-        uy = 0
-        uz = 0
-        return 0
+    def steering_vector(self, theta: float, phi: float) -> np.ndarray:
+        '''
+        theta: Elevation angle in radians
+        phi: Azimuth angle in radians
+        Returns the steering vector for the given angles.
+        '''
+        k = 2*np.pi / self.wavelength                                                   # Wellenzahl
+        u = np.array([np.sin(theta)* np.cos(phi), np.sin(theta)* np.sin(phi), np.cos(theta)])   # Richtungsvektor
+
+        s = np.exp(1j * k * (self.positions @ u))                                         
+        return s
     
 if __name__ == "__main__":
     upa = UniformPlanarArray()
+    print(upa.steering_vector(np.deg2rad(10),np.deg2rad(100)))
+
     
