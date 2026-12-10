@@ -1,1 +1,7 @@
+.fr3_bf_dsp
 /gemini
+__pycache__
+.agents
+.rederive
+skills-lock.json
+.DS_Store

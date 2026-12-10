@@ -1,5 +1,3 @@
-# x-y-Ebene, Ursprung in der Mitte, IEEE-Kugelkoordinaten theta, phi in rad
-
 import numpy as np
 
 C0 = 299_792_458.0  # Lichtgeschwindigkeit [m/s]
@@ -24,18 +22,14 @@ class UniformPlanarArray:
     
     def steering_vector(self, theta: float, phi: float) -> np.ndarray:
         '''
-        theta: Elevation angle in radians
-        phi: Azimuth angle in radians
+        theta: Elevation angle in grad,
+        phi: Azimuth angle in grad,
         Returns the steering vector for the given angles.
         '''
-        k = 2*np.pi / self.wavelength                                                   # Wellenzahl
+        theta = np.deg2rad(theta)
+        phi = np.deg2rad(phi)
+
+        k = 2*np.pi / self.wavelength                                                           # Wellenzahl
         u = np.array([np.sin(theta)* np.cos(phi), np.sin(theta)* np.sin(phi), np.cos(theta)])   # Richtungsvektor
 
-        s = np.exp(1j * k * (self.positions @ u))                                         
-        return s
-    
-if __name__ == "__main__":
-    upa = UniformPlanarArray()
-    print(upa.steering_vector(np.deg2rad(10),np.deg2rad(100)))
-
-    
+        return np.exp(1j * k * (self.positions @ u))
