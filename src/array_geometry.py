@@ -22,8 +22,8 @@ class UniformPlanarArray:
     
     def steering_vector(self, theta: float, phi: float) -> np.ndarray:
         '''
-        theta: Elevation angle in grad,
-        phi: Azimuth angle in grad,
+        theta: Zenith (polar) angle in degrees (0° = broadside/+z, 90° = x-y plane),
+        phi: Azimuth angle in degrees (0° = +x, 90° = +y),
         Returns the steering vector for the given angles.
         '''
         theta = np.deg2rad(theta)

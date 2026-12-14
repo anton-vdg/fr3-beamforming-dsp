@@ -1,10 +1,18 @@
+from collections.abc import Sequence
+
 import numpy as np
 
 from array_geometry import UniformPlanarArray
 
 
-def simulate_received_signal(upa: UniformPlanarArray, sources: tuple, num_snapshots: float, noise_power: float) -> np.ndarray:
-    rng = np.random.default_rng()
+def simulate_received_signal(
+    upa: UniformPlanarArray,
+    sources: Sequence[tuple[float, float, float]],
+    num_snapshots: int,
+    noise_power: float,
+    seed: int | None = None,
+) -> np.ndarray:
+    rng = np.random.default_rng(seed)
     N = upa.nx * upa.ny
     X = np.zeros((N, num_snapshots), dtype=complex)
     for theta, phi, power in sources:

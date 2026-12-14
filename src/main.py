@@ -21,11 +21,11 @@ def main():
     num_snapshots = 1000
     noise_power = 1.0
 
-    X = simulate_received_signal(upa, sources, num_snapshots, noise_power)
+    X = simulate_received_signal(upa, sources, num_snapshots, noise_power, seed=42)
     R = sample_covariance(X)
 
-    _w_conv = conventional_weights(upa, theta0, phi0, window="hanning")
-    w_mvdr = mvdr_weights(upa, R, theta0, phi0)
+    _w_conv = conventional_weights(upa, theta0, phi0, window="hamming")
+    w_mvdr = mvdr_weights(upa, R, theta0, phi0, diagonal_loading=1e-6)
 
     theta_scan = np.linspace(0, 90, 91)    # 1°-Schritte
     phi_scan = np.linspace(0, 360, 181)    # 2°-Schritte

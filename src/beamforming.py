@@ -11,9 +11,12 @@ def conventional_weights(upa: UniformPlanarArray, theta0, phi0, window="uniform"
         taper = window_2d(upa, window) 
         return taper * a / np.sum(taper)
 
-def mvdr_weights(upa: UniformPlanarArray, R: np.ndarray, theta0: float, phi0: float) -> np.ndarray:
+def mvdr_weights(upa: UniformPlanarArray, R: np.ndarray, theta0: float, phi0: float, diagonal_loading: float = 0.0) -> np.ndarray:
+    if diagonal_loading < 0:
+        raise ValueError("diagonal_loading must be non-negative.")
     a = upa.steering_vector(theta0, phi0)
-    R_solve = np.linalg.solve(R, a)
+    R_loaded = R + diagonal_loading * np.eye(R.shape[0]) if diagonal_loading > 0 else R
+    R_solve = np.linalg.solve(R_loaded, a)
     return R_solve / np.vdot(a, R_solve)
 
 def beampattern_2d(upa: UniformPlanarArray, w: np.ndarray, thetas: np.ndarray, phis: np.ndarray) -> np.ndarray:
@@ -32,6 +35,8 @@ WINDOWS = {
 }
 
 def window_2d(upa: UniformPlanarArray, window: str = "uniform") -> np.ndarray:
+    if window not in WINDOWS:
+        raise ValueError(f"Unknown window '{window}'. Available: {list(WINDOWS)}")
     fn = WINDOWS[window]
     return np.outer(fn(upa.nx), fn(upa.ny)).ravel()
 
