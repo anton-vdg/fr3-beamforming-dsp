@@ -1,6 +1,6 @@
 import numpy as np
 
-from array_geometry import UniformPlanarArray
+from fr3_dsp.array_geometry import UniformPlanarArray
 
 
 def music_spectrum_2d(upa: UniformPlanarArray, R: np.ndarray, num_sources: int, thetas: np.ndarray, phis: np.ndarray, eps: float = 1e-15) -> np.ndarray:

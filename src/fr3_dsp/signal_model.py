@@ -2,7 +2,7 @@ from collections.abc import Sequence
 
 import numpy as np
 
-from array_geometry import UniformPlanarArray
+from fr3_dsp.array_geometry import UniformPlanarArray
 
 
 def simulate_received_signal(

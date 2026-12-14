@@ -1,10 +1,10 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from array_geometry import UniformPlanarArray
-from beamforming import beampattern_2d, conventional_weights, mvdr_weights
-from doa import music_spectrum_2d
-from signal_model import sample_covariance, simulate_received_signal
+from fr3_dsp.array_geometry import UniformPlanarArray
+from fr3_dsp.beamforming import beampattern_2d, conventional_weights, mvdr_weights
+from fr3_dsp.doa import music_spectrum_2d
+from fr3_dsp.signal_model import sample_covariance, simulate_received_signal
 
 
 def main():

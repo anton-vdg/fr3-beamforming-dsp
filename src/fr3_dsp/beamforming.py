@@ -1,6 +1,6 @@
 import numpy as np
 
-from array_geometry import UniformPlanarArray
+from fr3_dsp.array_geometry import UniformPlanarArray
 
 
 def conventional_weights(upa: UniformPlanarArray, theta0, phi0, window="uniform") -> np.ndarray:

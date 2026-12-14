@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: fr3-dsp
+Version: 0.1.0
+Summary: FR3 8x8 UPA beamforming, DOA estimation, and calibration DSP engine
+Requires-Python: >=3.11
+Requires-Dist: numpy
+Requires-Dist: matplotlib
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

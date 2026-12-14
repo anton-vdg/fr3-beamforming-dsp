@@ -1,0 +1,11 @@
+pyproject.toml
+src/fr3_dsp/__init__.py
+src/fr3_dsp/array_geometry.py
+src/fr3_dsp/beamforming.py
+src/fr3_dsp/doa.py
+src/fr3_dsp/signal_model.py
+src/fr3_dsp.egg-info/PKG-INFO
+src/fr3_dsp.egg-info/SOURCES.txt
+src/fr3_dsp.egg-info/dependency_links.txt
+src/fr3_dsp.egg-info/requires.txt
+src/fr3_dsp.egg-info/top_level.txt
